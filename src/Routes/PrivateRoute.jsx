@@ -1,6 +1,7 @@
 import React, { use } from 'react';
-import { AuthContext } from '../contexts/AuthContext/AuthContext';
+
 import { Navigate, useLocation } from 'react-router';
+import { AuthContext } from '../contexts/AuthContext';
 
 const PrivateRoute = ({ children }) => {
     const { user, loading } = use(AuthContext);
@@ -16,7 +17,7 @@ const PrivateRoute = ({ children }) => {
         return children;
     }
 
-    return <Navigate state={location?.pathname} to="/login"></Navigate>;
+    return <Navigate state={location?.pathname} to="/register"></Navigate>;
 };
 
 export default PrivateRoute;

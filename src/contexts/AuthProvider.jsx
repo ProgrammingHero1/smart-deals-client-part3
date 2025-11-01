@@ -19,12 +19,12 @@ const AuthProvider = ({ children }) => {
         return signInWithEmailAndPassword(auth, email, password)
     }
 
-    const signInWithGoogle = () =>{
+    const signInWithGoogle = () => {
         setLoading(true);
         return signInWithPopup(auth, googleProvider);
     }
 
-    const signOutUser = () =>{
+    const signOutUser = () => {
         setLoading(true);
         return signOut(auth);
     }
@@ -32,6 +32,22 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
+            console.log('current user', currentUser)
+            if (currentUser) {
+                const loggedUser = { email: currentUser.email }
+
+                fetch('http://localhost:3000/getToken', {
+                    method: 'POST',
+                    headers: {
+                        'content-type': "application/json"
+                    },
+                    body: JSON.stringify(loggedUser)
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log('after getting token', data)
+                    })
+            }
             setLoading(false);
         })
 
